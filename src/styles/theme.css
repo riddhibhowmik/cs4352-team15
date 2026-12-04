@@ -1,7 +1,3 @@
-/* shared styles for the whole app — colors, fonts and reusable classes (from the figma Templates page)
-   use these classes (btn-primary, card, field...) instead of one-off tailwind styles
-   need a new color? add it here instead of hard-coding a hex value in a component */
-
 :root {
   /* greens */
   --bt-brand: #1a4709;       /* primary buttons, active states, headings accents */
@@ -24,11 +20,11 @@
   --bt-caution: #e2690b;     /* site warnings */
   --bt-info: #7ca1f1;        /* focused inputs */
 
-  /* extra palette colors from Figma */
+  /* extra colors */
   --bt-teal: #89b4ad;
   --bt-mauve: #b49db0;
 
-  /* fonts (loaded in index.html) */
+  /* fonts from index.html */
   --bt-font-heading: 'Kurale', Georgia, serif;
   --bt-font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -114,7 +110,7 @@
 
   /* card that is a button */
   .card-button {
-    @apply card w-full text-left transition active:brightness-95;
+    @apply card w-full text-left transition active:scale-[0.99] active:brightness-95;
   }
 
   /* green notice card (Figma "Notification") */
@@ -135,7 +131,7 @@
     @apply text-[13px] text-ink-muted mt-1;
   }
 
-  /* card laid out as icon + text + arrow, e.g. Tools options */
+  /* card laid out as icon + text + arrow */
   .list-row {
     @apply flex items-center gap-4 min-h-[96px];
   }
@@ -145,7 +141,7 @@
     @apply w-[50px] h-[50px] shrink-0 rounded-[14px] bg-brand-tint text-brand flex items-center justify-center;
   }
 
-  /* gray panel holding a stack of tappable rows, e.g. the Zones list */
+  /* gray panel holding a stack of tappable rows, like zones list */
   .list-panel {
     @apply rounded-[20px] bg-canvas pb-2 overflow-hidden;
   }
@@ -154,12 +150,12 @@
     @apply w-full min-h-[52px] bg-surface px-4 mb-1 text-left text-[16px] font-bold text-ink flex items-center justify-between gap-3 transition active:brightness-95;
   }
 
-  /* orange-bordered warning, e.g. "Protected Area" */
+  /* orange-bordered warning */
   .callout-caution {
     @apply rounded-[20px] border-2 border-caution px-4 py-3 text-[15px] font-bold text-ink flex items-center gap-2;
   }
 
-  /* demo voice memo player (play button + waveform + time) */
+  /* demo voice memo player */
   .audio-player {
     @apply flex items-center gap-3 rounded-[14px] bg-brand-tint p-3;
   }
@@ -194,7 +190,7 @@
     @apply w-7 h-7 shrink-0 rounded-full bg-brand text-white text-[13px] font-bold flex items-center justify-center;
   }
 
-  /* two side-by-side choices, e.g. Note / Voice memo */
+  /* two choices next to each other*/
   .segmented {
     @apply grid grid-cols-2 gap-2;
   }
@@ -301,7 +297,7 @@
 
   /* notification urgency levels, lowest to highest */
   .badge-fyi {
-    @apply badge border-brand-mid bg-brand-tint text-brand;
+    @apply badge border-slate-300 bg-slate-100 text-slate-700;
   }
 
   .badge-attention {
@@ -312,12 +308,12 @@
     @apply badge border-danger bg-danger text-white;
   }
 
-  /* small type tag on a notification, e.g. Issue / Notice */
+  /* small type tag on a notification */
   .tag {
     @apply inline-flex items-center gap-1 text-[12px] font-bold text-ink-muted;
   }
 
-  /* filter chips above a list, e.g. All / Issues / Notices */
+  /* filter chips above a list */
   .chip {
     @apply min-h-[36px] px-4 rounded-full border border-line bg-surface text-[13px] font-bold text-ink transition-colors;
   }
@@ -326,7 +322,7 @@
     @apply border-brand bg-brand text-white;
   }
 
-  /* misc */
+  /* micsellaneous stuff */
 
   /* big check circle on success screens */
   .success-icon {
@@ -341,7 +337,7 @@
     @apply h-full bg-brand transition-all duration-300;
   }
 
-  /* bottom menu (Figma "MenuBar") */
+  /* bottom menu */
 
   /* white strip pinned to the bottom so scrolling content never shows around the menu */
   .menu-dock {

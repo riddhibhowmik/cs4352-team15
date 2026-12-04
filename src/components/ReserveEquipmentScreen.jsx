@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, Check } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// reserve equipment screen — choose source to borrow missing tools from other crews
+// reserve equipment screen, choose source to borrow missing tools from other crews
 export default function ReserveEquipmentScreen({ navigate, onReserveConfirmed }) {
   const [selectedSource, setSelectedSource] = useState('crewA');
 

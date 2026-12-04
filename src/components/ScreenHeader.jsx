@@ -1,6 +1,6 @@
 import { ArrowLeft, Trees } from 'lucide-react';
 
-// top row on every screen — back button (or app name) on the left, crew tag on the right
+// top row on every screen, shows back button (or app name) on the left, crew tag on the right
 export default function ScreenHeader({ onBack, backLabel = 'Go back', rightLabel = 'Parks Crew' }) {
   return (
     <div className="screen-header">

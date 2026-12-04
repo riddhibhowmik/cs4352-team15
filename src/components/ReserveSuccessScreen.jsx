@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// reserve success screen — { lines, reservedBy, date }
+// reserve success screen
 export default function ReserveSuccessScreen({ navigate, summary }) {
   if (!summary) {
     return (

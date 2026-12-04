@@ -23,7 +23,7 @@ export default function InventoryScreen({ navigate, inventory, cart, openItem })
         <Search className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-muted" />
       </label>
 
-      {/* equipment list — tap  to pick quantities */}
+      {/* equipment list, lets you tap  to pick quantities */}
       <section className="list-panel pt-1">
         {visible.length === 0 && <p className="body-text px-4 py-4">No equipment matches “{query}”.</p>}
         {visible.map((item) => {

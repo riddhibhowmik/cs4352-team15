@@ -1,7 +1,7 @@
 import { ShieldAlert } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// assign crew screen — distribute individual tasks to crew members with safety notes
+// assign crew screen, distribute individual tasks to crew members with safety notes
 export default function AssignCrewScreen({ navigate, onSaveAssignments }) {
   const handleSave = () => {
     if (onSaveAssignments) onSaveAssignments();

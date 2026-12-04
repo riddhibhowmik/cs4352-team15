@@ -1,7 +1,7 @@
-import { ChevronRight, ShieldAlert, BookOpen, ChevronLeft } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// zone records screen — shows boundaries, history, and past maintenance for the zone
+// zone records screen, shows boundaries, history, and past maintenance for the zone
 export default function ZoneRecordsScreen({ navigate, zone }) {
   return (
     <div className="screen">

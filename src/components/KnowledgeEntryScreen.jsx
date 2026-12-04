@@ -1,7 +1,7 @@
 import ScreenHeader from './ScreenHeader';
 import VideoPlayer from './VideoPlayer';
 
-// Knowledge entry screen —  video, then the numbered steps
+// Knowledge entry screen, video, then the numbered steps
 export default function KnowledgeEntryScreen({ navigate, entry, topic }) {
   return (
     <div className="screen">

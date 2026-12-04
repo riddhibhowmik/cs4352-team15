@@ -1,7 +1,7 @@
-import { AlertTriangle, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, ChevronRight } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// work plan screen — drafting or reviewing tasks, cautions, and assigned crew members
+// work plan screen, drafting or reviewing tasks, cautions, and assigned crew members
 export default function WorkPlanScreen({ navigate, isReadyToPublish }) {
   return (
     <div className="screen">

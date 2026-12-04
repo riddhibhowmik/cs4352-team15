@@ -4,7 +4,7 @@ import ScreenHeader from './ScreenHeader';
 import KnowledgeEntryCard from './KnowledgeEntryCard';
 import { TOPICS } from '../data/knowledgeBase';
 
-// knowledge base home — topic list, or matching entries while searching
+// knowledge base home, shows topic list, or matching entries while searching
 export default function KnowledgeBaseScreen({ navigate, entries, openTopic, openEntry }) {
   const [query, setQuery] = useState('');
   const search = query.trim().toLowerCase();

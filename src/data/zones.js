@@ -1,6 +1,6 @@
 // park zones shown on the Map screen
-// zone 4 matches the figma design, zones 5-7 are just sample data for now
-// resource types — video, audio, article, note
+// its all sample data
+// resource types are video, audio, article, note
 export const ZONES = [
   {
     id: 'zone-4',

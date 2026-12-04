@@ -26,7 +26,7 @@ export default function AlertsScreen({ navigate, notifications, issue, status })
 
   return (
     <div className="screen">
-      <ScreenHeader onBack={() => navigate('home')} backLabel="Back to Home" />
+      <ScreenHeader />
       <h1 className="page-title">Notifications</h1>
 
       {/* filter chips */}
@@ -66,16 +66,14 @@ export default function AlertsScreen({ navigate, notifications, issue, status })
                 <p className="card-text mt-1 whitespace-pre-wrap">{item.text}</p>
                 <p className="helper-text mt-3">From {item.from}</p>
 
-                {/* the dispatched issue — shows crew status and opens the crew flow */}
-                {isLive && (
-                  <div className="divider mt-3 pt-3">
-                    <p className="status-text mb-2">{statusLabel}</p>
-                    <button type="button" onClick={() => navigate(issueScreen)} className="btn-secondary min-h-[44px] text-[14px]">
-                      View Issue
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
+                {/* Always ensure every issue or item has a consistent view button */}
+                <div className="divider mt-3 pt-3 flex items-center justify-between">
+                  <p className="status-text">{isLive ? statusLabel : 'Standard notification log'}</p>
+                  <button type="button" onClick={() => navigate(isLive ? issueScreen : 'alerts')} className="btn-secondary py-1 px-3 text-[13px] w-auto inline-flex items-center gap-1">
+                    <span>View Issue</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </article>
             );
           })}

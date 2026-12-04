@@ -1,7 +1,6 @@
-import { ChevronRight } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// crew board screen — shared team status board displaying To Do, In Progress, and Done task columns
+// crew board screen, shows a shared team status board displaying To Do, In Progress, and Done task columns
 export default function CrewBoardScreen({ navigate }) {
   return (
     <div className="screen">

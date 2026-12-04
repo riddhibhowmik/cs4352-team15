@@ -9,7 +9,7 @@ const ISSUE_TYPES = [
 
 // issue reporting bottom-sheet when task has a blocker
 export default function BlockerScreen({ navigate, returnScreen }) {
-  // track which issue type is selected — default to none
+  // track which issue type is selected, default is none
   const [selected, setSelected]   = useState(null);
   // track the name of any attached photo file
   const [photoName, setPhotoName] = useState(null);
@@ -62,7 +62,7 @@ export default function BlockerScreen({ navigate, returnScreen }) {
           <input type="text" placeholder="e.g. standing water near trail" className="field font-normal" />
         </label>
 
-        {/* hidden file input — accepts images, prefers camera on mobile */}
+        {/* hidden file input, accepts images, prefers camera on mobile */}
         <input
           ref={fileInputRef}
           type="file"
@@ -72,7 +72,7 @@ export default function BlockerScreen({ navigate, returnScreen }) {
           onChange={handlePhotoChange}
         />
 
-        {/* visible photo attach button — triggers the hidden input */}
+        {/* visible photo attach button, triggers the hidden input */}
         <button
           onClick={() => fileInputRef.current?.click()}
           className={`tile-btn w-full flex-none h-[54px] border-dashed mb-4 ${photoName ? 'border-brand bg-brand-tint' : 'border-ink-muted'}`}
@@ -82,7 +82,7 @@ export default function BlockerScreen({ navigate, returnScreen }) {
           {photoName && <Check className="w-4 h-4 stroke-[3] shrink-0" />}
         </button>
 
-        {/* submit — enabled only when an issue type is selected */}
+        {/* submit, enabled only when an issue type is selected */}
         <button onClick={() => selected && navigate(returnScreen)} disabled={!selected} className="btn-primary">
           <Wrench className="w-5 h-5" />
           <span>Submit & Notify Dispatch</span>

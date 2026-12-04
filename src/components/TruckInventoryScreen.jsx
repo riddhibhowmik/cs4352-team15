@@ -1,7 +1,7 @@
-import { CheckCircle2, AlertTriangle, ChevronRight } from 'lucide-react';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// truck inventory screen — checks readiness of tools and equipment required for the zone
+// truck inventory screen, checks readiness of tools and equipment required for the zone
 export default function TruckInventoryScreen({ navigate, hasReservedCones }) {
   return (
     <div className="screen">

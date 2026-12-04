@@ -1,39 +1,52 @@
-import { ChevronRight, Plus } from 'lucide-react';
+import { ChevronRight, Plus, Lock, CheckCircle2 } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
 // daily schedule view with tasks
-export default function ScheduleScreen({ navigate }) {
+export default function ScheduleScreen({ navigate, tasksState }) {
+  const zone4 = tasksState?.['zone-4'] || { status: 'scheduled', completedAt: null };
+  const zone2 = tasksState?.['zone-2'] || { status: 'pending' };
+
+  const isZone4Completed = zone4.status === 'completed';
+  const isZone2Ready = zone2.status === 'scheduled';
+
   return (
     <div className="screen">
-      <ScreenHeader onBack={() => navigate('home')} backLabel="Back to Home" />
+      <ScreenHeader />
 
       <p className="helper-text">Monday, October 12</p>
       <h1 className="page-title mt-1">Daily Shift Schedule</h1>
       <p className="page-subtitle">2 assigned tasks, 07:00 – 15:00</p>
 
-      {/* scheduled task — tapping the arrow starts the Zone 4 flow */}
-      <div className="card-featured mb-3">
+      {/* scheduled task, which is the active next task */}
+      <div className={`card mb-3 ${isZone4Completed ? 'bg-brand-tint border-brand-mid' : 'card-featured border-2 border-brand'}`}>
         <div className="flex items-center justify-between mb-2">
-          <span className="badge-active bg-surface">● Scheduled</span>
-          <span className="font-bold text-[13px]">07:30</span>
+          <span className={isZone4Completed ? 'badge-active' : 'badge-active bg-surface font-black'}>
+            {isZone4Completed ? '● Completed' : '● Active Next Task'}
+          </span>
+          <span className="font-bold text-[13px]">{isZone4Completed ? zone4.completedAt : '07:30'}</span>
         </div>
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 className="card-title">Zone 4 - Routine Mowing</h3>
+            <h3 className="card-title">{zone4.name} - Routine Mowing</h3>
             <p className="text-[13px] mt-0.5">North Park</p>
-            <p className="text-[12px]">5 acres - Est. 2 hours</p>
+            <p className="text-[12px]">{isZone4Completed ? 'Completed successfully' : '5 acres - Est. 2 hours'}</p>
           </div>
-          {/* navigate to location confirmation for this task */}
-          <button onClick={() => navigate('location')} aria-label="Start Zone 4 task" className="icon-btn">
-            <ChevronRight className="w-5 h-5" />
+          {/* Prominent primary CTA button */}
+          <button
+            onClick={() => navigate('location')}
+            className={isZone4Completed ? 'icon-btn bg-brand' : 'btn-primary px-4 py-2 min-h-[40px] text-[14px] w-auto'}
+          >
+            {isZone4Completed ? <CheckCircle2 className="w-5 h-5" /> : 'Start Task'}
           </button>
         </div>
       </div>
 
-      {/* pending task — locked until Zone 4 is complete */}
-      <div className="card opacity-60 cursor-not-allowed mb-4">
+      {/* pending task, locked or ready based on Zone 4 */}
+      <div className={`card mb-4 transition ${isZone2Ready ? 'border-2 border-brand-mid bg-brand-tint' : 'opacity-60 cursor-not-allowed'}`}>
         <div className="flex items-center justify-between mb-2">
-          <span className="badge-pending">● Pending</span>
+          <span className={isZone2Ready ? 'badge-active' : 'badge-pending'}>
+            {isZone2Ready ? '● Scheduled / Ready' : '● Pending'}
+          </span>
           <span className="font-bold text-[13px]">10:00</span>
         </div>
         <div className="flex items-center justify-between gap-3">
@@ -41,16 +54,23 @@ export default function ScheduleScreen({ navigate }) {
             <h3 className="card-title">Zone 2 - Trash Run</h3>
             <p className="text-[13px] mt-0.5">East Trail & Picnic Area</p>
             <p className="text-[12px]">12 stations - Est. 45 minutes</p>
-            <p className="text-[12px] font-bold text-caution mt-1">Unlocks after Zone 4 is complete</p>
+            <p className={`text-[12px] font-bold mt-1 ${isZone2Ready ? 'text-brand' : 'text-caution'}`}>
+              {isZone2Ready ? 'Unlocked and ready to start' : 'Unlocks after Zone 4 is complete'}
+            </p>
           </div>
-          {/* plain div — not a button, not interactive */}
-          <div className="icon-btn bg-ink-muted pointer-events-none">
-            <ChevronRight className="w-5 h-5" />
-          </div>
+          {isZone2Ready ? (
+            <button onClick={() => navigate('location')} className="icon-btn" aria-label="Start Zone 2">
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          ) : (
+            <div className="icon-btn bg-ink-muted pointer-events-none flex items-center justify-center">
+              <Lock className="w-4 h-4 text-white" />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* log a new issue — opens the Add Issue form (used to be its own tab) */}
+      {/* log a new issue */}
       <div className="screen-footer">
         <button onClick={() => navigate('issues')} className="btn-secondary">
           <Plus className="w-5 h-5" />

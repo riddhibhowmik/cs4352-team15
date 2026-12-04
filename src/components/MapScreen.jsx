@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Trees } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
-import parkMap from '../assets/images/park-map.png';
 import { ZONES } from '../data/zones';
 
 // Park map with the list of zones, taping a zone opens its details
@@ -36,8 +35,25 @@ export default function MapScreen({ navigate, openZone, returnScreen = 'tools' }
         </button>
       </div>
 
-      {/* park map picture from figma */}
-      <img src={parkMap} alt="Park map showing Quad 4, the trail and the pond" className="w-full rounded-[20px] border border-line mb-5" />
+      {/* Clean park site map view without inner text */}
+      <div className="w-full bg-brand-tint rounded-[20px] border-2 border-brand-soft p-3 relative flex flex-col items-center justify-center h-[180px] overflow-hidden mb-5">
+        <div className="w-full flex-1 relative flex items-center justify-center">
+          <div className="w-[92%] h-[92%] bg-brand-mid rounded-[36px] border-2 border-dashed border-brand-soft relative shadow-md overflow-hidden flex items-center justify-center">
+            <div className="absolute -top-4 left-1/3 w-8 h-48 border-r-4 border-dashed border-canvas opacity-60 rotate-12 pointer-events-none"></div>
+            <div className="absolute top-2.5 left-3 flex items-center gap-0.5 text-brand pointer-events-none">
+              <Trees className="w-4 h-4" />
+              <Trees className="w-3 h-3 -ml-1.5 mt-1" />
+            </div>
+            <div className="absolute -bottom-1 -right-1 w-24 h-16 bg-teal rounded-tl-[40px] border-2 border-white flex items-center justify-center">
+              <span className="text-[10px] font-black text-white pl-3 pt-2">North Pond</span>
+            </div>
+          </div>
+        </div>
+        <div className="w-full flex justify-between items-center text-[10px] font-bold text-ink px-2 mt-2">
+          <span>Park Map Overview</span>
+          <span className="text-brand bg-brand-soft px-1.5 rounded font-black">6 ZONES ACTIVE</span>
+        </div>
+      </div>
 
       {/* zone list */}
       <section className="list-panel">

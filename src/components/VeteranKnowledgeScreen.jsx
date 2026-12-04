@@ -1,8 +1,8 @@
 import { PlayCircle, Mic, AlertCircle, ChevronRight } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// veteran knowledge screen — lists field guides, video/audio notes, and supervisor tips for the zone
-export default function VeteranKnowledgeScreen({ navigate, zone }) {
+// veteran knowledge screen, lists field guides, video/audio notes, and supervisor tips for the zone
+export default function VeteranKnowledgeScreen({ navigate }) {
   return (
     <div className="screen">
       <ScreenHeader onBack={() => navigate('zoneDetails')} backLabel="Back to Zone Details" rightLabel="Zone 5 - 2 field guides" />

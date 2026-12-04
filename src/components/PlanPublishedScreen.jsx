@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// plan published screen — confirmation view after publishing the work plan to the team board
+// plan published screen , show confirmation view after publishing the work plan to the team board
 export default function PlanPublishedScreen({ navigate }) {
   return (
     <div className="screen">

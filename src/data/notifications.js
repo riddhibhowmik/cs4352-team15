@@ -8,8 +8,8 @@ export const URGENCY = [
 
 export const urgencyOf = (id) => URGENCY.find((level) => level.id === id) || URGENCY[0];
 
-// sample notifications (UI demo data), newest first
-// kind — 'notice' for general updates, 'issue' for problems reported in the field
+// sample notifications for demoing, newest first
+// notice for general updates, issue for problems reported in the field
 export const NOTIFICATIONS = [
   {
     id: 'n-1',

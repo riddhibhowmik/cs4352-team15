@@ -5,8 +5,8 @@ import { URGENCY } from '../data/notifications';
 
 // add Issue page
 export default function IssuesScreen({ navigate, onDispatch }) {
-  const [title, setTitle] = useState('Invasive Plant in Quad 4');
-  const [location, setLocation] = useState('North Park - Quad 4');
+  const [title, setTitle] = useState('Invasive Plant in Zone 4: North Park');
+  const [location, setLocation] = useState('Zone 4: North Park');
   const [urgency, setUrgency] = useState('actNow');
   const [team, setTeam] = useState('Grounds Crew');
   const [photo, setPhoto] = useState(null);
@@ -113,7 +113,7 @@ export default function IssuesScreen({ navigate, onDispatch }) {
 
         <div>
           {dropdown('GPS location', location, setLocation,
-            ['North Park - Quad 4', 'North Park - Zone 2', 'East Trail', 'South Park'])}
+            ['Zone 4: North Park', 'Zone 2: Trash Run', 'East Trail', 'South Park'])}
           <p className="status-text mt-2">Current location captured</p>
         </div>
 

@@ -2,7 +2,7 @@ import { Mic } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 import AudioPlayer from './AudioPlayer';
 
-// audio note preview screen — supervisor voice note playback and transcript
+// audio note preview screen, supervisor voice note playback and transcript
 export default function AudioNoteScreen({ navigate }) {
   return (
     <div className="screen">

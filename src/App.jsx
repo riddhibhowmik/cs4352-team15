@@ -44,7 +44,7 @@ import MenuBar from './components/MenuBar';
 import { findZone } from './data/zones';
 
 // screens that belong to each bottom menu tab (Home, Alerts, Tasks, Tools)
-// location is left out on purpose — its tab depends on where it was opened from
+// location is left out on purpose causeits tab depends on where it was opened from
 const TAB_SCREENS = {
   home:   ['home'],
   alerts: ['alerts', 'addNotification', 'crewDetail', 'incidentProgress', 'issueResolved'],
@@ -76,9 +76,32 @@ const REMEMBER_OPENER = {
 export default function App() {
   // state to choose which screen to show
   const [activeScreen, setActiveScreen] = useState('home');
+  // toast notification state
+  const [toast, setToast] = useState(null);
+  const showToast = (message) => {
+    setToast(message);
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  // task state persistence across screens
+  const [tasksState, setTasksState] = useState({
+    'zone-4': { name: 'Zone 4: North Park', status: 'scheduled', completedAt: null },
+    'zone-2': { name: 'Zone 2: Trash Run', status: 'pending', completedAt: null },
+  });
+
+  const markZone4Complete = () => {
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setTasksState({
+      'zone-4': { name: 'Zone 4: North Park', status: 'completed', completedAt: time },
+      'zone-2': { name: 'Zone 2: Trash Run', status: 'scheduled', completedAt: null },
+    });
+    showToast('Zone 4 completed! Zone 2 Trash Run unlocked.');
+    setActiveScreen('complete');
+  };
+
   // tracks which screen opened the blocker, so X / Submit returns there
   const [issueSource, setIssueSource] = useState('home');
-  // The latest submitted issue is shared between the issue form and Alerts.
+  //  latest submitted issue is shared between the issue form and alerts
   const [submittedIssue, setSubmittedIssue] = useState(null);
   const [issueStatus, setIssueStatus] = useState('Dispatched');
   const [startedAt, setStartedAt] = useState(null);
@@ -89,7 +112,7 @@ export default function App() {
   const [openedFrom, setOpenedFrom] = useState({ location: 'schedule', map: 'tools' });
   // Zone picked on the Map screen
   const [selectedZoneId, setSelectedZoneId] = useState(null);
-  // resources added in the app, by zone id (kept in memory, lost on refresh)
+  // resources added in the app, by zone id 
   const [hasReservedCones, setHasReservedCones] = useState(false);
   const [isReadyToPublish, setIsReadyToPublish] = useState(false);
   const [addedResources, setAddedResources] = useState({});
@@ -102,7 +125,7 @@ export default function App() {
     setActiveScreen('zoneResources');
   };
 
-  // qEuipment stok (changes after each reservation) and the items picked so far
+  // equipment stock (changes after each reservation) and the items picked so far
   const [inventory, setInventory] = useState(INVENTORY);
   // cart looks like { itemId: { 'Storage Lot 1': qty } }
   const [cart, setCart] = useState({});
@@ -133,7 +156,7 @@ export default function App() {
   };
 
   const openEntry = (entry) => {
-    setSelectedTopicId(entry.topicId); // so Back returns to the entry's topic
+    setSelectedTopicId(entry.topicId);
     setSelectedEntryId(entry.id);
     setActiveScreen('knowledgeEntry');
   };
@@ -161,7 +184,7 @@ export default function App() {
     setCart((prev) => ({ ...prev, [itemId]: { ...prev[itemId], [lot]: qty } }));
   };
 
-  // Reserve everything in the cart — lowers stock, raises in use, shows the summary
+  // Reserve everything in the cart, lowers stock, raises in use, shows the summary
   const reserveItems = () => {
     const lines = [];
     const nextInventory = inventory.map((item) => {
@@ -214,7 +237,7 @@ export default function App() {
   const submitDispatch = (issue) => {
     const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     setSubmittedIssue({ ...issue, submittedAt: time });
-    // the dispatched issue also goes on the notifications list, only the newest one links to the crew flow
+    // the dispatched issue also goes on the notifications list, only the newest one goes to  crew flow
     setNotifications((prev) => [{
       id: `n-issue-${Date.now()}`,
       kind: 'issue',
@@ -250,7 +273,7 @@ export default function App() {
     setActiveScreen('blocker');
   };
 
-  // derive which bottom menu tab should appear active
+  // see which tab on the bottom nav bar is active and highlight it
   
   const tabScreen = activeScreen === 'location'
     ? (TAB_SCREENS.tasks.includes(openedFrom.location) ? 'schedule' : 'tools')
@@ -261,10 +284,10 @@ export default function App() {
   const renderCurrentScreen = () => {
     switch (activeScreen) {
       case 'home':      return <HomeScreen     navigate={navigate} />;
-      case 'schedule':  return <ScheduleScreen  navigate={navigate} />;
-      case 'location':  return <LocationScreen  navigate={navigate} returnScreen={openedFrom.location} />;
+      case 'schedule':  return <ScheduleScreen  navigate={navigate} tasksState={tasksState} />;
+      case 'location':  return <LocationScreen  navigate={navigate} returnScreen={openedFrom.location} showToast={showToast} />;
       case 'tools':     return <ToolsScreen     navigate={navigate} />;
-      case 'map':       return <MapScreen       navigate={navigate} openZone={openZone} returnScreen={openedFrom.map} />;
+      case 'map':       return <MapScreen       navigate={navigate} openZone={openZone} returnScreen={openedFrom.map} showToast={showToast} />;
       case 'zoneDetails':   return <ZoneDetailsScreen   navigate={navigate} zone={selectedZone} />;
       case 'zoneResources': return <ZoneResourcesScreen navigate={navigate} zone={selectedZone} />;
       case 'addResource':   return <AddResourceScreen   navigate={navigate} zone={selectedZone} onAdd={addResource} />;
@@ -277,8 +300,8 @@ export default function App() {
       case 'knowledgeEntry': return <KnowledgeEntryScreen navigate={navigate} entry={selectedEntry} topic={selectedTopic} />;
       case 'addEntry':       return <AddEntryScreen       navigate={navigate} returnScreen={openedFrom.addEntry || 'knowledgeBase'} defaultTopicId={openedFrom.addEntry === 'knowledgeTopic' ? selectedTopic.id : null} onAdd={addKbEntry} />;
       case 'notes':     return <NotesScreen     navigate={navigate} />;
-      case 'checklist': return <ChecklistScreen navigate={navigate} openIssue={openIssue} />;
-      case 'complete':  return <CompleteScreen  navigate={navigate} />;
+      case 'checklist': return <ChecklistScreen navigate={navigate} openIssue={openIssue} markZone4Complete={markZone4Complete} tasksState={tasksState} />;
+      case 'complete':  return <CompleteScreen  navigate={navigate} tasksState={tasksState} />;
       case 'issues':    return <IssuesScreen navigate={navigate} onDispatch={submitDispatch} />;
       case 'alerts':    return <AlertsScreen navigate={navigate} notifications={notifications} issue={submittedIssue} status={issueStatus} />;
       case 'addNotification': return <AddNotificationScreen navigate={navigate} onAdd={addNotification} />;
@@ -290,12 +313,12 @@ export default function App() {
       case 'videoGuide':     return <VideoGuideScreen     navigate={navigate} />;
       case 'audioNote':      return <AudioNoteScreen      navigate={navigate} />;
       case 'truckInventory': return <TruckInventoryScreen navigate={navigate} hasReservedCones={hasReservedCones} />;
-      case 'reserveEquipment': return <ReserveEquipmentScreen navigate={navigate} onReserveConfirmed={() => setHasReservedCones(true)} />;
+      case 'reserveEquipment': return <ReserveEquipmentScreen navigate={navigate} onReserveConfirmed={() => { setHasReservedCones(true); showToast('Equipment reservation confirmed!'); }} />;
       case 'workPlan':       return <WorkPlanScreen       navigate={navigate} isReadyToPublish={isReadyToPublish} />;
-      case 'assignCrew':     return <AssignCrewScreen     navigate={navigate} onSaveAssignments={() => setIsReadyToPublish(true)} />;
+      case 'assignCrew':     return <AssignCrewScreen     navigate={navigate} onSaveAssignments={() => { setIsReadyToPublish(true); showToast('Crew assignments saved!'); }} />;
       case 'planPublished':  return <PlanPublishedScreen  navigate={navigate} />;
       case 'crewBoard':      return <CrewBoardScreen      navigate={navigate} />;
-      case 'blocker':   return <BlockerScreen   navigate={navigate} returnScreen={issueSource} />;
+      case 'blocker':   return <BlockerScreen   navigate={navigate} returnScreen={issueSource} showToast={showToast} />;
       default:          return <HomeScreen      navigate={navigate} openIssue={openIssue} />;
     }
   };
@@ -309,7 +332,14 @@ export default function App() {
         {/* render active screen component, each screen draws its own header */}
         {renderCurrentScreen()}
 
-        {/* bottom menu bar from Figma: Home, Alerts, Tasks, Tools */}
+        {/* toast notification */}
+        {toast && (
+          <div className="absolute top-16 left-4 right-4 z-50 bg-brand text-white px-4 py-3 rounded-2xl shadow-xl flex items-center justify-between text-[14px] font-bold">
+            <span>{toast}</span>
+          </div>
+        )}
+
+        {/* bottom menu bar */}
         <MenuBar activeTab={activeTab} onSelect={(tab) => setActiveScreen(TAB_START_SCREEN[tab])} />
 
       </div>

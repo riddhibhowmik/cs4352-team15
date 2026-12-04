@@ -1,6 +1,6 @@
 // Sample equipment in storage (UI demo data)
-// lots — how many are in each storage lot right now (these can be reserved)
-// inUse — how many are already checked out
+// lots means how many are in each storage lot right now (these can be reserved)
+// inUse means how many are already checked out
 export const INVENTORY = [
   { id: 'truck',     singular: 'Truck',          plural: 'Trucks',          inUse: 1, lots: [{ lot: 'Storage Lot 1', qty: 1 }, { lot: 'Storage Lot 3', qty: 2 }] },
   { id: 'gloves',    singular: 'Pair of Gloves', plural: 'Pairs of Gloves', name: 'Gloves', inUse: 3, lots: [{ lot: 'Storage Lot 3', qty: 8 }] },
@@ -16,7 +16,7 @@ export const INVENTORY = [
   { id: 'mower',     singular: 'Ride-on Mower',  plural: 'Ride-on Mowers',  inUse: 3, lots: [{ lot: 'Storage Lot 1', qty: 0 }] },
 ];
 
-// display name for the list ("Gloves" instead of "Pairs of Gloves")
+// display name for the list 
 export const itemName = (item) => item.name || item.singular;
 
 

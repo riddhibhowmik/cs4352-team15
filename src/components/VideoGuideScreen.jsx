@@ -1,7 +1,7 @@
-import { Play, CheckCircle } from 'lucide-react';
+import { Play } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// video guide screen — preview player and step-by-step instructions for working in the zone
+// video guide screen, preview player and step-by-step instructions for working in the zone
 export default function VideoGuideScreen({ navigate }) {
   return (
     <div className="screen">

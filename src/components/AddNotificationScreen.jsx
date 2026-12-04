@@ -9,7 +9,7 @@ const KINDS = [
   { id: 'issue',  label: 'Issue',  icon: CircleAlert },
 ];
 
-// add notification form — type, title, description and urgency level
+// add notification form, type, title, description and urgency level
 export default function AddNotificationScreen({ navigate, onAdd }) {
   const [kind, setKind] = useState('notice');
   const [title, setTitle] = useState('');
@@ -77,7 +77,7 @@ export default function AddNotificationScreen({ navigate, onAdd }) {
           />
         </label>
 
-        {/* urgency level — one choice, lowest to highest */}
+        {/* urgency level, has one choice, lowest to highest */}
         <div role="radiogroup" aria-label="Urgency">
           <span className="field-label">Urgency</span>
           <div className="flex flex-col gap-2">

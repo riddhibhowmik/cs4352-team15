@@ -33,7 +33,7 @@ export default function ReserveConfirmScreen({ navigate, rows, onChangeQty, onRe
         </>
       )}
 
-      {/* reserve — disabled when nothing is picked */}
+      {/* reserve, which is disabled when nothing is picked */}
       <div className="screen-footer">
         <button type="button" onClick={onReserve} disabled={total === 0} className="btn-primary">
           Reserve Items{total > 0 ? ` (${total})` : ''}

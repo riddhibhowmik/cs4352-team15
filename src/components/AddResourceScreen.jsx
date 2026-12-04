@@ -10,7 +10,7 @@ const TYPES = [
 ];
 const MAX_RECORDING = 120; // seconds
 
-// add resource form for a zone — note or voice memo (recording is just a demo)
+// add resource form for a zone, show note or voice memo (recording is just a demo)
 export default function AddResourceScreen({ navigate, zone, onAdd }) {
   const [type, setType] = useState('note');
   const [title, setTitle] = useState('');

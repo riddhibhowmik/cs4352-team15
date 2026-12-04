@@ -37,7 +37,7 @@ export default function NotesScreen({ navigate }) {
         </div>
       </div>
 
-      {/* proceed to checklist — advances to the task checklist */}
+      {/* proceed to checklist, advances to the task checklist */}
       <div className="screen-footer">
         <button onClick={() => navigate('checklist')} className="btn-primary">
           <span>Proceed to Checklist</span>

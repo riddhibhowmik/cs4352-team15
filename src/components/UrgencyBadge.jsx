@@ -3,7 +3,7 @@ import { urgencyOf } from '../data/notifications';
 
 const ICONS = { fyi: Info, attention: TriangleAlert, actNow: Siren };
 
-// urgency label — FYI, Needs Attention or Act Now
+// urgency labels are FYI, Needs Attention or Act Now
 export default function UrgencyBadge({ level }) {
   const { id, label, badge } = urgencyOf(level);
   const Icon = ICONS[id];
