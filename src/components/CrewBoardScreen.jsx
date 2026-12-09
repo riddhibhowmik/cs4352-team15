@@ -1,24 +1,27 @@
 import ScreenHeader from './ScreenHeader';
 
-// crew board screen, shows a shared team status board displaying To Do, In Progress, and Done task columns
-export default function CrewBoardScreen({ navigate }) {
+// crew board screen, shared team status board with To Do, In Progress and Done.
+// The To Do list is built from the published plan, so it always matches what the planner reviewed.
+export default function CrewBoardScreen({ navigate, plan }) {
+  const tasks = plan?.assignments || [];
   return (
     <div className="screen">
       <ScreenHeader onBack={() => navigate('home')} backLabel="Back to Home" rightLabel="North Park - Shared work" />
       <h1 className="page-title">Crew Board</h1>
-      <p className="page-subtitle">Zone 5 - Plan shared with the crew</p>
+      <p className="page-subtitle">{plan ? 'Zone 5 - Plan shared with the crew' : 'Zone 5 - No plan published yet'}</p>
 
       {/* active tasks list */}
       <section className="card space-y-4 mb-6">
-        <h2 className="eyebrow">To Do (2 tasks)</h2>
-        <div className="bg-canvas p-3 rounded-[14px] space-y-1">
-          <p className="font-bold text-[15px]">Clear trail</p>
-          <p className="helper-text">Sam • Zone 5</p>
-        </div>
-        <div className="bg-canvas p-3 rounded-[14px] space-y-1">
-          <p className="font-bold text-[15px]">Remove invasives</p>
-          <p className="helper-text">Luis • Zone 5</p>
-        </div>
+        <h2 className="eyebrow">To Do ({tasks.length} {tasks.length === 1 ? 'task' : 'tasks'})</h2>
+        {tasks.length === 0 && (
+          <p className="helper-text">Nothing here yet. Tasks show up once a work plan is published.</p>
+        )}
+        {tasks.map(({ id, task, worker }) => (
+          <div className="bg-canvas p-3 rounded-[14px] space-y-1" key={id}>
+            <p className="font-bold text-[15px]">{task}</p>
+            <p className="helper-text">{worker} • Zone 5</p>
+          </div>
+        ))}
       </section>
 
       {/* task status metrics */}
@@ -35,9 +38,11 @@ export default function CrewBoardScreen({ navigate }) {
 
       {/* footer navigation */}
       <div className="screen-footer space-y-2">
-        <button type="button" onClick={() => navigate('workPlan')} className="btn-primary">
-          Review Published Plan
-        </button>
+        {plan && (
+          <button type="button" onClick={() => navigate('workPlan')} className="btn-primary">
+            Review Published Plan
+          </button>
+        )}
         <button type="button" onClick={() => navigate('home')} className="btn-secondary">
           Back to Home
         </button>

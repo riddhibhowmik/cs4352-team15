@@ -42,6 +42,7 @@ import CrewBoardScreen from './components/CrewBoardScreen';
 import { TOPICS, ENTRIES } from './data/knowledgeBase';
 import MenuBar from './components/MenuBar';
 import { findZone } from './data/zones';
+import { EMPTY_WORK_PLAN } from './data/workPlan';
 
 // screens that belong to each bottom menu tab (Home, Alerts, Tasks, Tools)
 // location is left out on purpose causeits tab depends on where it was opened from
@@ -114,7 +115,12 @@ export default function App() {
   const [selectedZoneId, setSelectedZoneId] = useState(null);
   // resources added in the app, by zone id 
   const [hasReservedCones, setHasReservedCones] = useState(false);
-  const [isReadyToPublish, setIsReadyToPublish] = useState(false);
+  // Zone 5 work plan the planner fills in (Work Plan form + Assign Crew form).
+  // planStep: 'details' shows the form, 'review' shows Review Work Plan once crew is assigned.
+  const [workPlan, setWorkPlan] = useState(EMPTY_WORK_PLAN);
+  const [planStep, setPlanStep] = useState('details');
+  // copy of the plan taken at Publish; Plan Published and Crew Board read this one
+  const [publishedPlan, setPublishedPlan] = useState(null);
   const [addedResources, setAddedResources] = useState({});
   const baseZone = findZone(selectedZoneId);
   // newest additions, then the zone's built-in resources
@@ -314,10 +320,31 @@ export default function App() {
       case 'audioNote':      return <AudioNoteScreen      navigate={navigate} />;
       case 'truckInventory': return <TruckInventoryScreen navigate={navigate} hasReservedCones={hasReservedCones} />;
       case 'reserveEquipment': return <ReserveEquipmentScreen navigate={navigate} onReserveConfirmed={() => { setHasReservedCones(true); showToast('Equipment reservation confirmed!'); }} />;
-      case 'workPlan':       return <WorkPlanScreen       navigate={navigate} isReadyToPublish={isReadyToPublish} />;
-      case 'assignCrew':     return <AssignCrewScreen     navigate={navigate} onSaveAssignments={() => { setIsReadyToPublish(true); showToast('Crew assignments saved!'); }} />;
-      case 'planPublished':  return <PlanPublishedScreen  navigate={navigate} />;
-      case 'crewBoard':      return <CrewBoardScreen      navigate={navigate} />;
+      case 'workPlan':       return (
+        <WorkPlanScreen
+          navigate={navigate}
+          plan={workPlan}
+          reviewing={planStep === 'review'}
+          publishState={!publishedPlan ? 'none' : JSON.stringify(publishedPlan) === JSON.stringify(workPlan) ? 'current' : 'outdated'}
+          hasReservedCones={hasReservedCones}
+          onSaveDetails={(details) => setWorkPlan((prev) => ({ ...prev, ...details }))}
+          onEdit={() => setPlanStep('details')}
+          onPublish={() => { setPublishedPlan(workPlan); navigate('planPublished'); }}
+        />
+      );
+      case 'assignCrew':     return (
+        <AssignCrewScreen
+          navigate={navigate}
+          assignments={workPlan.assignments}
+          onSaveAssignments={(assignments) => {
+            setWorkPlan((prev) => ({ ...prev, assignments }));
+            setPlanStep('review');
+            showToast('Crew assignments saved!');
+          }}
+        />
+      );
+      case 'planPublished':  return <PlanPublishedScreen  navigate={navigate} plan={publishedPlan || workPlan} hasReservedCones={hasReservedCones} />;
+      case 'crewBoard':      return <CrewBoardScreen      navigate={navigate} plan={publishedPlan} />;
       case 'blocker':   return <BlockerScreen   navigate={navigate} returnScreen={issueSource} showToast={showToast} />;
       default:          return <HomeScreen      navigate={navigate} openIssue={openIssue} />;
     }

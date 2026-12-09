@@ -1,8 +1,9 @@
 import { Check } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
-// plan published screen , show confirmation view after publishing the work plan to the team board
-export default function PlanPublishedScreen({ navigate }) {
+// plan published screen, confirmation after the planner publishes their work plan to the team board
+export default function PlanPublishedScreen({ navigate, plan, hasReservedCones }) {
+  const taskCount = plan.assignments.length;
   return (
     <div className="screen">
       <ScreenHeader onBack={() => navigate('workPlan')} backLabel="Back to Work Plan" rightLabel="Zone 5 - Shared with crew" />
@@ -15,11 +16,12 @@ export default function PlanPublishedScreen({ navigate }) {
       {/* confirmation notice summary */}
       <section className="card-notice my-4 space-y-3">
         <h2 className="section-title text-brand text-[16px]">Plan is on the team board</h2>
-        <p className="body-text">2 tasks added to To do</p>
+        <p className="body-text">{taskCount} {taskCount === 1 ? 'task' : 'tasks'} added to To do</p>
         <div className="divider pt-2 space-y-1">
-          <p className="eyebrow text-brand">Zone 5 - Protected Area</p>
-          <p className="body-text font-bold">4 cones reserved - Crew A / Truck 2</p>
-          <p className="helper-text">Veteran guidance linked to both tasks</p>
+          <p className="eyebrow text-brand">Zone 5 - {plan.priority} priority</p>
+          <p className="body-text font-bold">{plan.workToDo}</p>
+          <p className="helper-text">{hasReservedCones ? '4 cones reserved - Crew A / Truck 2' : 'No extra equipment reserved'}</p>
+          <p className="helper-text">Veteran guidance linked to every task</p>
         </div>
       </section>
 

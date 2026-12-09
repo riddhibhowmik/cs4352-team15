@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { Camera, ChevronDown, Mic, Send, Square } from 'lucide-react';
+import { Camera, ChevronDown, ClipboardCheck, Mic, Pencil, Send, Siren, Square } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
+import UrgencyBadge from './UrgencyBadge';
 import { URGENCY } from '../data/notifications';
 
 // add Issue page
+// opens blank except the GPS location; dispatching goes through a review step first
 export default function IssuesScreen({ navigate, onDispatch }) {
-  const [title, setTitle] = useState('Invasive Plant in Zone 4: North Park');
-  const [location, setLocation] = useState('Zone 4: North Park');
-  const [urgency, setUrgency] = useState('actNow');
-  const [team, setTeam] = useState('Grounds Crew');
+  const [title, setTitle] = useState('');
+  const [location, setLocation] = useState('Zone 4: North Park'); // auto-filled from GPS
+  const [urgency, setUrgency] = useState('');
+  const [team, setTeam] = useState('');
+  const [reviewing, setReviewing] = useState(false);
   const [photo, setPhoto] = useState(null);
   const [description, setDescription] = useState('');
   const [recording, setRecording] = useState(false);
@@ -60,29 +63,95 @@ export default function IssuesScreen({ navigate, onDispatch }) {
     }
   };
 
-  const submitIssue = (event) => {
+  // first step: check the form, then show the review summary
+  const reviewIssue = (event) => {
     event.preventDefault();
     if (!title.trim()) {
       setMessage('Please enter an issue title.');
+      return;
+    }
+    if (!urgency) {
+      setMessage('Please choose an urgency level.');
+      return;
+    }
+    if (!team) {
+      setMessage('Please choose a team to assign.');
       return;
     }
     if (recording) {
       setMessage('Please stop the voice recording before dispatching.');
       return;
     }
-    // save the submitted fields in App state and show them under alerts.
+    setMessage('');
+    setReviewing(true);
+  };
+
+  // second step: the user confirmed, save the fields in App state and show them under alerts
+  const confirmDispatch = () => {
     onDispatch({ title: title.trim(), location, urgency, team, photo, description: description.trim(), hasRecording });
   };
 
-  const dropdown = (label, value, onChange, options, red = false) => (
+  if (reviewing) {
+    const actNow = urgency === 'actNow';
+    const row = (label, value) => (
+      <div className="meta-row">
+        <span className="text-ink-muted">{label}</span>
+        <span className="font-bold text-ink text-right">{value}</span>
+      </div>
+    );
+    return (
+      <div className="screen flex flex-col gap-3">
+        <ScreenHeader onBack={() => setReviewing(false)} backLabel="Back to Edit" />
+
+        <h1 className="page-title mb-0">Review Issue</h1>
+        <p className="page-subtitle">Check the details before the crew is sent out.</p>
+
+        <div className="card flex flex-col gap-2">
+          <p className="card-title">{title.trim()}</p>
+          {row('Location', location)}
+          <div className="meta-row items-center">
+            <span className="text-ink-muted">Urgency</span>
+            <UrgencyBadge level={urgency} />
+          </div>
+          {row('Team', team)}
+          {row('Photo', photo ? 'Attached' : 'None')}
+          {row('Voice note', hasRecording ? 'Recorded' : 'None')}
+          {description.trim() && <p className="card-text">{description.trim()}</p>}
+        </div>
+
+        {actNow && (
+          <div role="alert" className="rounded-[20px] border-2 border-danger bg-danger-tint p-4 flex gap-3 text-danger">
+            <Siren className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-[13px] font-bold">
+              This is marked Act Now. {team} will be told to respond right away.
+            </p>
+          </div>
+        )}
+
+        <div className="screen-footer flex flex-col gap-2">
+          <button type="button" onClick={confirmDispatch} className={actNow ? 'btn-danger' : 'btn-primary'}>
+            <Send className="w-5 h-5" />
+            Confirm &amp; Dispatch
+          </button>
+          <button type="button" onClick={() => setReviewing(false)} className="btn-secondary">
+            <Pencil className="w-5 h-5" />
+            Edit
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const dropdown = (label, value, onChange, options, red = false, placeholder = null) => (
     <label className="block">
       <span className="field-label">{label}</span>
       <span className="relative block">
         <select
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className={`field appearance-none pr-10 ${red ? 'text-danger' : ''}`}
+          className={`field appearance-none pr-10 ${red ? 'text-danger' : ''} ${value ? '' : 'text-ink-muted'}`}
         >
+          {placeholder && <option value="" disabled>{placeholder}</option>}
           {options.map((option) => {
             // options can be plain strings or { value, label }
             const { value: optionValue, label: optionLabel } = typeof option === 'string' ? { value: option, label: option } : option;
@@ -96,7 +165,8 @@ export default function IssuesScreen({ navigate, onDispatch }) {
 
   return (
     <div className="screen">
-      <form onSubmit={submitIssue} className="flex flex-col gap-3">
+      {/* any edit clears the last error message so it doesn't linger after it's fixed */}
+      <form onSubmit={reviewIssue} onChange={() => setMessage('')} className="flex flex-col gap-3">
         <ScreenHeader onBack={() => navigate('schedule')} backLabel="Back to Tasks" />
 
         <h1 className="page-title mb-0">Add Issue</h1>
@@ -107,6 +177,7 @@ export default function IssuesScreen({ navigate, onDispatch }) {
             className="field"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
+            placeholder="e.g. Invasive plant near the trail"
             aria-label="Issue title"
           />
         </label>
@@ -117,9 +188,9 @@ export default function IssuesScreen({ navigate, onDispatch }) {
           <p className="status-text mt-2">Current location captured</p>
         </div>
 
-        {dropdown('Urgency', urgency, setUrgency, URGENCY.map(({ id, label }) => ({ value: id, label })), urgency === 'actNow')}
+        {dropdown('Urgency', urgency, setUrgency, URGENCY.map(({ id, label }) => ({ value: id, label })), urgency === 'actNow', 'Choose urgency')}
         {dropdown('Team assign', team, setTeam,
-          ['Grounds Crew', 'Irrigation Crew', 'Tree Crew', 'Maintenance Crew'])}
+          ['Grounds Crew', 'Irrigation Crew', 'Tree Crew', 'Maintenance Crew'], false, 'Choose a team')}
 
         <div>
           <span className="field-label">Photo &amp; voice note</span>
@@ -160,8 +231,8 @@ export default function IssuesScreen({ navigate, onDispatch }) {
         </label>
 
         <button type="submit" className="btn-primary mt-0.5">
-          <Send className="w-5 h-5" />
-          Submit &amp; Dispatch
+          <ClipboardCheck className="w-5 h-5" />
+          Review Issue
         </button>
         {message && <p role="status" className="status-text">{message}</p>}
       </form>
