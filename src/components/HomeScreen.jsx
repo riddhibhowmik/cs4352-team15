@@ -2,10 +2,10 @@ import { ChevronRight } from 'lucide-react';
 import ScreenHeader from './ScreenHeader';
 
 // home screen showing shift greeting and core tasks
-export default function HomeScreen({ navigate }) {
+export default function HomeScreen({ navigate, onHelp }) {
   return (
     <div className="screen">
-      <ScreenHeader />
+      <ScreenHeader onHelp={onHelp} />
 
       <p className="helper-text">Monday, October 12</p>
       <h1 className="page-title mt-1">Field Operations Hub</h1>

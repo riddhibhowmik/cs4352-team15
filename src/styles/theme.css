@@ -30,6 +30,11 @@
 }
 
 @layer base {
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
   body {
     @apply bg-slate-900 font-body text-ink;
     -webkit-tap-highlight-color: transparent;
@@ -341,7 +346,9 @@
 
   /* white strip pinned to the bottom so scrolling content never shows around the menu */
   .menu-dock {
-    @apply absolute bottom-0 left-0 right-0 z-10 bg-surface px-4 pt-2 pb-3;
+    @apply absolute bottom-0 left-0 right-0 z-10 bg-surface px-4 pt-2;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    overflow-x: hidden;
   }
 
   .menu-bar {

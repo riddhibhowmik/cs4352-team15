@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { X } from 'lucide-react';
 
 // import individual screen components
 import HomeScreen from './components/HomeScreen';
@@ -77,6 +78,8 @@ const REMEMBER_OPENER = {
 export default function App() {
   // state to choose which screen to show
   const [activeScreen, setActiveScreen] = useState('home');
+  // quick field guide modal state
+  const [showHelp, setShowHelp] = useState(false);
   // toast notification state
   const [toast, setToast] = useState(null);
   const showToast = (message) => {
@@ -289,7 +292,7 @@ export default function App() {
   // choose which screen component to display, passing navigate so screens can trigger transitions
   const renderCurrentScreen = () => {
     switch (activeScreen) {
-      case 'home':      return <HomeScreen     navigate={navigate} />;
+      case 'home':      return <HomeScreen     navigate={navigate} onHelp={() => setShowHelp(true)} />;
       case 'schedule':  return <ScheduleScreen  navigate={navigate} tasksState={tasksState} />;
       case 'location':  return <LocationScreen  navigate={navigate} returnScreen={openedFrom.location} showToast={showToast} />;
       case 'tools':     return <ToolsScreen     navigate={navigate} />;
@@ -351,7 +354,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-3">
+    <div className="min-h-[100vh] min-h-[100dvh] bg-slate-900 flex flex-col items-center justify-center p-3 overflow-x-hidden">
 
       {/* make it fit in smartphone screen size with rounded corners */}
       <div className="w-[375px] h-[780px] bg-surface rounded-[40px] border-8 border-black shadow-2xl flex flex-col overflow-hidden relative">
@@ -363,6 +366,60 @@ export default function App() {
         {toast && (
           <div className="absolute top-16 left-4 right-4 z-50 bg-brand text-white px-4 py-3 rounded-2xl shadow-xl flex items-center justify-between text-[14px] font-bold">
             <span>{toast}</span>
+          </div>
+        )}
+        {/* quick field guide modal */}
+        {showHelp && (
+          <div className="absolute inset-0 z-50 bg-black/60 flex flex-col justify-end p-0">
+            <div className="bg-surface rounded-t-[32px] px-5 pt-4 pb-8 max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col">
+              <div className="w-12 h-1.5 bg-line rounded-full mx-auto mb-3"></div>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="section-title text-[20px]">Field Quick Guide</h2>
+                <button type="button" onClick={() => setShowHelp(false)} className="back-btn" aria-label="Close help guide">
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="space-y-4 text-[14px]">
+                <div className="card bg-brand-tint border-brand-mid">
+                  <h3 className="card-title text-brand mb-1">Where to Start</h3>
+                  <p className="body-text">
+                    Tap <strong>Start Shift &amp; Checklist</strong> (or the <strong>Tasks</strong> tab) to open your active zone (Zone 4: North Park), review safety cautions, check off required steps, and tap <strong>Mark Complete</strong> to unlock the next zone.
+                  </p>
+                </div>
+
+                <div className="card">
+                  <h3 className="card-title mb-2">Schedule Statuses</h3>
+                  <ul className="space-y-2">
+                    <li><strong className="text-brand">SCHEDULED:</strong> ready to start now.</li>
+                    <li><strong className="text-caution">PENDING:</strong> locked until the prerequisite zone is completed.</li>
+                    <li><strong className="text-ink">COMPLETED:</strong> finished and logged with timestamp.</li>
+                  </ul>
+                </div>
+
+                <div className="card">
+                  <h3 className="card-title mb-2">Alert Urgency Levels</h3>
+                  <ul className="space-y-2">
+                    <li><strong className="text-danger">Act Now (Red):</strong> immediate safety hazard or blocker requiring dispatch attention.</li>
+                    <li><strong className="text-caution">Needs Attention (Amber):</strong> non-blocking issue to address during the shift.</li>
+                    <li><strong className="text-slate-700">FYI (Slate Blue):</strong> informational update for crew awareness.</li>
+                  </ul>
+                </div>
+
+                <div className="card">
+                  <h3 className="card-title mb-1">Other Core Tools</h3>
+                  <p className="body-text">
+                    Use <strong>Report Issue</strong> for logging hazards, <strong>Zone Plans &amp; Field Guides</strong> for site plans and audio notes, and the <strong>Crew Board</strong> for team assignments.
+                  </p>
+                </div>
+              </div>
+
+              <div className="screen-footer mt-5">
+                <button type="button" onClick={() => setShowHelp(false)} className="btn-primary">
+                  Got It
+                </button>
+              </div>
+            </div>
           </div>
         )}
 

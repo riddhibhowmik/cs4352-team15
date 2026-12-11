@@ -21,7 +21,7 @@ export default function ScheduleScreen({ navigate, tasksState }) {
       <div className={`card mb-3 ${isZone4Completed ? 'bg-brand-tint border-brand-mid' : 'card-featured border-2 border-brand'}`}>
         <div className="flex items-center justify-between mb-2">
           <span className={isZone4Completed ? 'badge-active' : 'badge-active bg-surface font-black'}>
-            {isZone4Completed ? '● Completed' : '● Active Next Task'}
+            {isZone4Completed ? '● Completed' : '● Scheduled / Active'}
           </span>
           <span className="font-bold text-[13px]">{isZone4Completed ? zone4.completedAt : '07:30'}</span>
         </div>
@@ -29,7 +29,7 @@ export default function ScheduleScreen({ navigate, tasksState }) {
           <div>
             <h3 className="card-title">{zone4.name} - Routine Mowing</h3>
             <p className="text-[13px] mt-0.5">North Park</p>
-            <p className="text-[12px]">{isZone4Completed ? 'Completed successfully' : '5 acres - Est. 2 hours'}</p>
+            <p className="text-[12px]">{isZone4Completed ? 'completed successfully' : 'Ready to start now, tap start task to begin'}</p>
           </div>
           {/* Prominent primary CTA button */}
           <button
@@ -55,7 +55,7 @@ export default function ScheduleScreen({ navigate, tasksState }) {
             <p className="text-[13px] mt-0.5">East Trail & Picnic Area</p>
             <p className="text-[12px]">12 stations - Est. 45 minutes</p>
             <p className={`text-[12px] font-bold mt-1 ${isZone2Ready ? 'text-brand' : 'text-caution'}`}>
-              {isZone2Ready ? 'Unlocked and ready to start' : 'Unlocks after Zone 4 is complete'}
+              {isZone2Ready ? 'Unlocked and ready to start' : 'Locked, unlocks after zone 4 is complete'}
             </p>
           </div>
           {isZone2Ready ? (
