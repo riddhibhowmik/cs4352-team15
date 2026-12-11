@@ -1,7 +1,7 @@
 import ScreenHeader from './ScreenHeader';
 
-// crew board screen, shared team status board with To Do, In Progress and Done.
-// The To Do list is built from the published plan, so it always matches what the planner reviewed.
+// crew board screen, shared team status board with to do, in progress, and done
+// to do list is built from the published plan, so it always matches what the planner reviewed
 export default function CrewBoardScreen({ navigate, plan }) {
   const tasks = plan?.assignments || [];
   return (

@@ -5,7 +5,7 @@ import UrgencyBadge from './UrgencyBadge';
 import { URGENCY } from '../data/notifications';
 
 // add Issue page
-// opens blank except the GPS location; dispatching goes through a review step first
+// opens blank except the GPS location, dispatching now goes through a review step first per heuristic feedback 
 export default function IssuesScreen({ navigate, onDispatch }) {
   const [title, setTitle] = useState('');
   const [location, setLocation] = useState('Zone 4: North Park'); // auto-filled from GPS
@@ -63,7 +63,7 @@ export default function IssuesScreen({ navigate, onDispatch }) {
     }
   };
 
-  // first step: check the form, then show the review summary
+  // first step, check the form, then show the review summary
   const reviewIssue = (event) => {
     event.preventDefault();
     if (!title.trim()) {
@@ -86,7 +86,7 @@ export default function IssuesScreen({ navigate, onDispatch }) {
     setReviewing(true);
   };
 
-  // second step: the user confirmed, save the fields in App state and show them under alerts
+  // second step, the user confirmed, save the fields in App state and show them under alerts
   const confirmDispatch = () => {
     onDispatch({ title: title.trim(), location, urgency, team, photo, description: description.trim(), hasRecording });
   };
@@ -170,9 +170,10 @@ export default function IssuesScreen({ navigate, onDispatch }) {
         <ScreenHeader onBack={() => navigate('schedule')} backLabel="Back to Tasks" />
 
         <h1 className="page-title mb-0">Add Issue</h1>
+        <p className="helper-text mb-2">* Required fields</p>
 
         <label className="block">
-          <span className="field-label">Title</span>
+          <span className="field-label">Title*</span>
           <input
             className="field"
             value={title}
@@ -183,13 +184,13 @@ export default function IssuesScreen({ navigate, onDispatch }) {
         </label>
 
         <div>
-          {dropdown('GPS location', location, setLocation,
+          {dropdown('GPS location*', location, setLocation,
             ['Zone 4: North Park', 'Zone 2: Trash Run', 'East Trail', 'South Park'])}
           <p className="status-text mt-2">Current location captured</p>
         </div>
 
-        {dropdown('Urgency', urgency, setUrgency, URGENCY.map(({ id, label }) => ({ value: id, label })), urgency === 'actNow', 'Choose urgency')}
-        {dropdown('Team assign', team, setTeam,
+        {dropdown('Urgency*', urgency, setUrgency, URGENCY.map(({ id, label }) => ({ value: id, label })), urgency === 'actNow', 'Choose urgency')}
+        {dropdown('Assign Team*', team, setTeam,
           ['Grounds Crew', 'Irrigation Crew', 'Tree Crew', 'Maintenance Crew'], false, 'Choose a team')}
 
         <div>
