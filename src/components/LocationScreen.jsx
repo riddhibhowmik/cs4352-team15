@@ -46,7 +46,6 @@ export default function LocationScreen({ navigate, returnScreen = 'schedule', sh
             {/* GPS location marker placed squarely on the turf */}
             <div className="absolute bottom-4 left-5 flex items-center gap-1.5 z-10 bg-surface px-2 py-0.5 rounded-full shadow-md border border-line">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-danger opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-danger"></span>
               </span>
               <span className="text-[10px] font-bold text-ink">You are here</span>

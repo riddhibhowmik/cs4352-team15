@@ -46,7 +46,8 @@
 
   /* root element of every screen */
   .screen {
-    @apply flex-1 min-h-0 overflow-y-auto bg-surface px-5 pt-8 pb-28 text-ink flex flex-col;
+    @apply flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y bg-surface px-5 pt-8 pb-32 text-ink flex flex-col;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* keep blocks at full height so long screens scroll instead of squishing them */

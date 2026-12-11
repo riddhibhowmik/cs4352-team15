@@ -354,10 +354,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-[100vh] min-h-[100dvh] bg-slate-900 flex flex-col items-center justify-center p-3 overflow-x-hidden">
+    <div className="min-h-[100vh] min-h-[100dvh] bg-slate-900 flex flex-col items-center justify-center p-0 sm:p-3 overflow-x-hidden">
 
       {/* make it fit in smartphone screen size with rounded corners */}
-      <div className="w-[375px] h-[780px] bg-surface rounded-[40px] border-8 border-black shadow-2xl flex flex-col overflow-hidden relative">
+      <div className="w-full sm:w-[375px] h-[100dvh] max-h-none sm:max-h-[780px] bg-surface rounded-none sm:rounded-[40px] border-0 sm:border-8 border-black shadow-2xl flex flex-col overflow-hidden relative">
 
         {/* render active screen component, each screen draws its own header */}
         {renderCurrentScreen()}
