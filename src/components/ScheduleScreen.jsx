@@ -38,7 +38,7 @@ export default function ScheduleScreen({ navigate, tasksState }) {
             <h3 className="card-title">{zone4.name} - Routine Mowing</h3>
             <p className="text-[13px] mt-0.5">North Park</p>
             <p className="text-[12px]">
-              {isZone4Completed ? 'Completed successfully — tap to view details' : 'Ready to start now, tap start task to begin'}
+              {isZone4Completed ? 'Completed successfully - tap to view details' : 'Ready to start now, tap start task to begin'}
             </p>
           </div>
           {/* Prominent primary CTA button or view details link */}
