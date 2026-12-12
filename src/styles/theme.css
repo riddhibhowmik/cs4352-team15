@@ -46,7 +46,7 @@
 
   /* root element of every screen */
   .screen {
-    @apply flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y bg-surface px-5 pt-8 pb-44 text-ink flex flex-col;
+    @apply flex-1 min-h-0 overflow-y-auto overscroll-y-contain touch-pan-y bg-surface px-5 pt-8 pb-16 text-ink flex flex-col;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -340,9 +340,9 @@
 
   /* bottom menu */
 
-  /* white strip pinned to the bottom so scrolling content never shows around the menu */
+  /* white strip pinned to the bottom flex child so content scrolls right to it */
   .menu-dock {
-    @apply absolute bottom-0 left-0 right-0 z-10 bg-surface px-4 pt-2;
+    @apply shrink-0 z-10 bg-surface px-4 pt-2 border-t border-line;
     padding-bottom: max(16px, env(safe-area-inset-bottom));
     overflow-x: hidden;
   }
