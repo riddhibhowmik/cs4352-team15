@@ -36,7 +36,7 @@ export default function MapScreen({ navigate, openZone, returnScreen = 'tools' }
       </div>
 
       {/* Clean park site map view without inner text */}
-      <div className="w-full bg-brand-tint rounded-[20px] border-2 border-brand-soft p-3 relative flex flex-col items-center justify-center h-[180px] overflow-hidden mb-5">
+      <div className="w-full bg-brand-tint rounded-[20px] border-2 border-brand-soft p-3 relative flex flex-col items-center justify-center h-[180px] shrink-0 overflow-hidden mb-5">
         <div className="w-full flex-1 relative flex items-center justify-center">
           <div className="w-[92%] h-[92%] bg-brand-mid rounded-[36px] border-2 border-dashed border-brand-soft relative shadow-md overflow-hidden flex items-center justify-center">
             <div className="absolute -top-4 left-1/3 w-8 h-48 border-r-4 border-dashed border-canvas opacity-60 rotate-12 pointer-events-none"></div>

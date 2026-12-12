@@ -144,7 +144,7 @@
 
   /* gray panel holding a stack of tappable rows, like zones list */
   .list-panel {
-    @apply rounded-[20px] bg-canvas pb-2 overflow-hidden;
+    @apply rounded-[20px] bg-canvas pb-2;
   }
 
   .list-panel-row {
