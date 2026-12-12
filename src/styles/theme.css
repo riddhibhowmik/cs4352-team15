@@ -50,14 +50,9 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* keep blocks at full height so long screens scroll instead of squishing them */
-  .screen > * {
-    @apply shrink-0;
-  }
-
   /* pushes the last block (usually the main button) to the bottom */
   .screen-footer {
-    @apply mt-auto pt-5;
+    @apply mt-auto pt-5 shrink-0;
   }
 
   /* top row: back button or brand on the left, crew tag on the right */
